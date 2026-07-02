@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+{% block content %}
+<h3 class="mb-3">Mark Attendance</h3>
+
+<div class="card p-3 mb-3">
+  <form class="row g-2" method="GET">
+    <div class="col-md-5">
+      {{ form.subject_id(class="form-select") }}
+    </div>
+    <div class="col-md-3">
+      <input type="date" name="date" class="form-control" value="{{ att_date }}">
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100" type="submit">Load</button>
+    </div>
+  </form>
+</div>
+
+{% if students %}
+<form method="POST">
+  <input type="hidden" name="subject_id" value="{{ subject_id }}">
+  <input type="hidden" name="date" value="{{ att_date }}">
+  <div class="card p-3">
+    <table class="table">
+      <thead><tr><th>Roll No</th><th>Name</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.roll_no }}</td>
+          <td>{{ s.full_name }}</td>
+          <td>
+            <select name="status_{{ s.id }}" class="form-select form-select-sm">
+              <option value="present" {% if existing.get(s.id, 'present') == 'present' %}selected{% endif %}>Present</option>
+              <option value="absent" {% if existing.get(s.id) == 'absent' %}selected{% endif %}>Absent</option>
+              <option value="late" {% if existing.get(s.id) == 'late' %}selected{% endif %}>Late</option>
+            </select>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" name="save_attendance" value="1" class="btn btn-success align-self-start"><i class="bi bi-check2-circle"></i> Save Attendance</button>
+  </div>
+</form>
+{% elif subject_id %}
+<div class="alert alert-info">No active students found for the selected subject.</div>
+{% endif %}
+{% endblock %}

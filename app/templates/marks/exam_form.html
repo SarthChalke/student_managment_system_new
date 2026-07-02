@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}New Exam{% endblock %}
+{% block content %}
+<h3 class="mb-3">Create Exam</h3>
+<div class="card p-4" style="max-width:600px;">
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.name.label(class="form-label") }}{{ form.name(class="form-control") }}</div>
+    <div class="mb-3">{{ form.subject_id.label(class="form-label") }}{{ form.subject_id(class="form-select") }}</div>
+    <div class="mb-3">{{ form.semester.label(class="form-label") }}{{ form.semester(class="form-control") }}</div>
+    <div class="mb-3">{{ form.exam_date.label(class="form-label") }}{{ form.exam_date(class="form-control") }}</div>
+    <div class="mb-3">{{ form.max_marks.label(class="form-label") }}{{ form.max_marks(class="form-control") }}</div>
+    {{ form.submit(class="btn btn-primary") }}
+    <a href="{{ url_for('marks.list_exams') }}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

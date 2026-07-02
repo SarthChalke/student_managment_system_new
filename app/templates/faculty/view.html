@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ faculty.full_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>{{ faculty.full_name }} <small class="text-muted">({{ faculty.employee_id }})</small></h3>
+  {% if current_user.role == 'admin' %}
+  <a href="{{ url_for('faculty.edit_faculty', faculty_id=faculty.id) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> Edit</a>
+  {% endif %}
+</div>
+<div class="card p-3" style="max-width:600px;">
+  <table class="table table-sm mb-0">
+    <tr><th>Department</th><td>{{ faculty.department.name if faculty.department else '-' }}</td></tr>
+    <tr><th>Designation</th><td>{{ faculty.designation or '-' }}</td></tr>
+    <tr><th>Phone</th><td>{{ faculty.phone or '-' }}</td></tr>
+    <tr><th>Email</th><td>{{ faculty.email or '-' }}</td></tr>
+    <tr><th>Joining Date</th><td>{{ faculty.joining_date or '-' }}</td></tr>
+  </table>
+</div>
+{% endblock %}

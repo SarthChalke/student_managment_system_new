@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+{% if student %}
+<h3 class="mb-4">Welcome, {{ student.full_name }}</h3>
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card blue">
+      <div class="small">Attendance</div>
+      <div class="fs-2 fw-bold">{{ attendance_pct }}%</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card orange">
+      <div class="small">Fees Due</div>
+      <div class="fs-2 fw-bold">₹{{ "%.2f"|format(fees_due) }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card green">
+      <div class="small">Semester</div>
+      <div class="fs-2 fw-bold">{{ student.semester }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="card p-3">
+  <h5>Recent Marks</h5>
+  <table class="table table-sm mt-2">
+    <thead><tr><th>Exam</th><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead>
+    <tbody>
+      {% for m in recent_marks %}
+      <tr>
+        <td>{{ m.exam.name }}</td>
+        <td>{{ m.exam.subject.code }}</td>
+        <td>{{ m.marks_obtained }}/{{ m.exam.max_marks }}</td>
+        <td><span class="badge bg-info">{{ m.grade }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="text-muted">No marks recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a href="{{ url_for('marks.student_marks', student_id=student.id) }}" class="btn btn-sm btn-outline-primary mt-2 align-self-start">View All Marks</a>
+</div>
+{% else %}
+<div class="alert alert-warning">Your student profile is not linked to this account. Please contact the administrator.</div>
+{% endif %}
+{% endblock %}

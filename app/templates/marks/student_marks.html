@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Marks - {{ student.full_name }}{% endblock %}
+{% block content %}
+<h3 class="mb-3">Marks - {{ student.full_name }}</h3>
+<p class="fs-5">Average Percentage: <strong>{{ avg_percentage }}%</strong></p>
+<div class="card p-3">
+  <table class="table table-sm">
+    <thead><tr><th>Exam</th><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead>
+    <tbody>
+      {% for m in marks %}
+      <tr>
+        <td>{{ m.exam.name }}</td>
+        <td>{{ m.exam.subject.code }}</td>
+        <td>{{ m.marks_obtained }}/{{ m.exam.max_marks }}</td>
+        <td><span class="badge bg-info">{{ m.grade }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="text-muted text-center">No marks recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if current_user.role == 'admin' %}
+  <a href="{{ url_for('reports.marksheet_pdf', student_id=student.id) }}" class="btn btn-sm btn-outline-primary align-self-start"><i class="bi bi-file-earmark-pdf"></i> Download Marksheet</a>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Faculty Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Welcome, {{ faculty.full_name if faculty else current_user.username }}</h3>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="stat-card blue">
+      <div class="small">Students in Your Department</div>
+      <div class="fs-2 fw-bold">{{ dept_students }}</div>
+    </div>
+  </div>
+</div>
+<div class="card p-3 mt-4">
+  <h5>Quick Actions</h5>
+  <div class="d-flex gap-2 mt-2 flex-wrap">
+    <a href="{{ url_for('attendance.mark_attendance') }}" class="btn btn-primary btn-sm"><i class="bi bi-calendar-check"></i> Mark Attendance</a>
+    <a href="{{ url_for('marks.list_exams') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-journal-text"></i> Manage Exams &amp; Marks</a>
+    <a href="{{ url_for('students.list_students') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-people"></i> View Students</a>
+  </div>
+</div>
+{% endblock %}

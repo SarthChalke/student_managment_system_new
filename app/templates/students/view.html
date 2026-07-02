@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ student.full_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>{{ student.full_name }} <small class="text-muted">({{ student.roll_no }})</small></h3>
+  <div>
+    {% if current_user.role in ['admin', 'faculty'] %}
+    <a href="{{ url_for('students.edit_student', student_id=student.id) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i> Edit</a>
+    {% endif %}
+    {% if current_user.role == 'admin' %}
+    <a href="{{ url_for('reports.marksheet_pdf', student_id=student.id) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-pdf"></i> Marksheet</a>
+    <a href="{{ url_for('reports.id_card_pdf', student_id=student.id) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-credit-card-2-front"></i> ID Card</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Profile</h5>
+      <table class="table table-sm mb-0">
+        <tr><th>Department</th><td>{{ student.department.name if student.department else '-' }}</td></tr>
+        <tr><th>Semester</th><td>{{ student.semester }}</td></tr>
+        <tr><th>Date of Birth</th><td>{{ student.dob or '-' }}</td></tr>
+        <tr><th>Gender</th><td>{{ student.gender or '-' }}</td></tr>
+        <tr><th>Phone</th><td>{{ student.phone or '-' }}</td></tr>
+        <tr><th>Address</th><td>{{ student.address or '-' }}</td></tr>
+        <tr><th>Guardian</th><td>{{ student.guardian_name or '-' }} ({{ student.guardian_phone or '-' }})</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3 mb-3">
+      <h5>Attendance</h5>
+      <p class="fs-4 fw-bold">{{ student.attendance_percentage() }}%</p>
+      <a href="{{ url_for('attendance.student_report', student_id=student.id) }}" class="btn btn-sm btn-outline-primary">View Full Attendance</a>
+    </div>
+    <div class="card p-3">
+      <h5>Fees</h5>
+      <p class="fs-4 fw-bold">₹{{ "%.2f"|format(student.total_fees_due()) }} due</p>
+      {% if current_user.role == 'admin' %}
+      <a href="{{ url_for('fees.student_fees', student_id=student.id) }}" class="btn btn-sm btn-outline-primary">Manage Fees</a>
+      {% else %}
+      <a href="{{ url_for('fees.student_fees', student_id=student.id) }}" class="btn btn-sm btn-outline-primary">View Fees</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

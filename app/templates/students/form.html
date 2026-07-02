@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h3 class="mb-3">{{ title }}</h3>
+<div class="card p-4" style="max-width:700px;">
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="row g-3">
+      <div class="col-md-6">
+        {{ form.roll_no.label(class="form-label") }}
+        {{ form.roll_no(class="form-control") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.department_id.label(class="form-label") }}
+        {{ form.department_id(class="form-select") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.first_name.label(class="form-label") }}
+        {{ form.first_name(class="form-control") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.last_name.label(class="form-label") }}
+        {{ form.last_name(class="form-control") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.dob.label(class="form-label") }}
+        {{ form.dob(class="form-control") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.gender.label(class="form-label") }}
+        {{ form.gender(class="form-select") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.semester.label(class="form-label") }}
+        {{ form.semester(class="form-control") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.phone.label(class="form-label") }}
+        {{ form.phone(class="form-control") }}
+      </div>
+      <div class="col-12">
+        {{ form.address.label(class="form-label") }}
+        {{ form.address(class="form-control", rows=2) }}
+      </div>
+      <div class="col-md-6">
+        {{ form.guardian_name.label(class="form-label") }}
+        {{ form.guardian_name(class="form-control") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.guardian_phone.label(class="form-label") }}
+        {{ form.guardian_phone(class="form-control") }}
+      </div>
+    </div>
+    <div class="mt-4">
+      {{ form.submit(class="btn btn-primary") }}
+      <a href="{{ url_for('students.list_students') }}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
